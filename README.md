@@ -1,0 +1,2 @@
+# okinawiatsob
+generate ima-g
