@@ -1,0 +1,18 @@
+how to train and deploy:
+cd full-sw
+python prepare_dataset.py --output ../dataset/hiragana_vowels_28x28
+
+python train.py --data_dir ../dataset/hiragana_vowels_28x28 --epochs 300 --gpu
+
+python inference.py --weights weights/generator_final.pth --samples 10 --gpu
+
+python inference.py --weights ../weights_wgan_28x28/generator_final.pth --samples 10 --gpu
+
+keywords:
+1. .npz : numpy zipped archive
+
+// prepare_dataset:
+download train, test image and label (.npz file)
+extract npz -> numpy array
+potong bagian numpy array yang tidak dibutuhkan, cukup aiueo
+numpy -> pil image -> .png
